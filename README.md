@@ -1,7 +1,7 @@
 SEC Earnings-Quality Screen (Q3 2026)
 
-The question: which public companies actually turn revenue into profit, and where does reported profit fail to show up as cash?
-
+The ultimate question for this analyis: which public companies actually turn revenue into profit, and where does reported profit fail to show up as cash?
+ 
 I built this to get past the headline numbers. Net income is an accounting result. Operating cash flow is harder to dress up. When the two disagree, that gap is usually where the interesting story is.
 
 Dashboard: Tableau Public: SEC Earnings Quality Q3 2026
@@ -15,14 +15,14 @@ Scope. 10-K and 10-K/A filings only. If a company filed an amendment, the latest
 
 Cleaned view. Everything runs off one view, company_financials, with one row per company. That's 373 companies (344 10-K filers plus the companies that only filed an amendment this quarter). 278 of them report nonzero revenue, and that's the base for the margin work.
 
-Tag mapping. I didn't assume which tags companies use. I checked what was actually in the data first.
+Tag mapping. I did not go into the data with exact knowledge of the pre-sorting tags each companies used when reporting to SEC. Through a search I then found which tags where prominent in order to sort the data.
 
-Revenue: the largest reported value across the contract-with-customer revenue tags and Revenues. The contract tag is far more common (113,901 facts vs. 51,296 for Revenues). Taking the MAX keeps me from double-counting companies that report both.
+Revenue: Thw largest reported value across the contract-with-customer revenue tags and Revenues. The contract tag is far more common (113,901 facts vs. 51,296 for Revenues). Taking the MAX keeps me from double-counting companies that report both.
 Profit: NetIncomeLoss
 Operating cash flow: NetCashProvidedByUsedInOperatingActivities
 Assets: Assets
 
-Consolidated numbers only. I filter on segments IS NULL. My first sector run included segment-level rows, and it showed every division with a negative margin, one of them at -352%. Segment rows were getting mixed in with consolidated totals, so I took them out.
+Consolidated the numbers only. I was able to filter on segments IS NULL. My first sector run included segment-level rows, and it showed every division with a negative margin, one of them at -352%. Segment rows were getting mixed in with consolidated totals, so I took them out.
 
 How margins are calculated. Sector and quartile margins are aggregate: total profit divided by total revenue, so they're weighted by dollars. I don't average company-level margins, because one tiny company with $50K of revenue and a $5M loss would drag the average all over the place.
 
